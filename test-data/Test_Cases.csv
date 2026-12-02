@@ -1,0 +1,15 @@
+Test Case ID,Module,Scenario,Steps,Expected Result,Status
+TC-001,Authentication,Valid login,Enter valid credentials,Dashboard opens,Pass
+TC-002,Authentication,Invalid login,Enter valid username and wrong password,Access denied and error shown,Pass
+TC-003,Assignments,Create assignment,Admin enters valid assignment data and saves,Assignment is created,Pass
+TC-004,Assignments,Required fields,Leave required fields blank and save,Validation messages appear,Pass
+TC-005,Assignments,Teacher visibility,Login as assigned teacher,Assigned work is visible,Pass
+TC-006,Authorization,Restricted assignment,Attempt access to another teacher's assignment,Access denied,Pass
+TC-007,Scheduling,Create schedule,"Enter valid class, teacher, date and time",Schedule saved,Pass
+TC-008,Scheduling,Schedule conflict,Create overlapping schedule for same teacher,Conflict is blocked with message,Fail
+TC-009,Attendance,Record attendance,Mark attendance and save,Correct attendance is stored,Pass
+TC-010,Progress,Update progress,Enter valid student progress,Record/report reflects update,Pass
+TC-011,Search,Filter assignments,Search by keyword/date,Matching records only,Pass
+TC-012,Reports,Validate totals,Compare report totals with source test data,Totals match,Fail
+TC-013,Regression,Assignment workflow,Retest core assignment flow after fix,No regression,Pass
+TC-014,UAT,End-to-end workflow,Create assignment → schedule → attendance → report,Workflow completes successfully,Pass
