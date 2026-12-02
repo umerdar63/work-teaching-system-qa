@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TeachFlow - Work Teaching System | QA & Software Testing Portfolio Project">
+  <title>TeachFlow | Work Teaching System</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f4f7fb;
+      color: #1f2937;
+    }
+
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      padding: 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      background: white;
+      border-radius: 16px;
+      padding: 35px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .brand h1 {
+      font-size: 30px;
+      color: #1e3a8a;
+      margin-bottom: 8px;
+    }
+
+    .brand p {
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 12px 18px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: #2563eb;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .demo-login {
+      margin-top: 20px;
+      padding: 15px;
+      background: #eff6ff;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #334155;
+    }
+
+    .dashboard {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 240px;
+      background: #0f172a;
+      color: white;
+      padding: 25px 15px;
+    }
+
+    .sidebar h2 {
+      padding: 0 12px 30px;
+      font-size: 22px;
+    }
+
+    .nav-item {
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 5px;
+      cursor: pointer;
+      color: #cbd5e1;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      background: #1e3a8a;
+      color: white;
+    }
+
+    .main {
+      margin-left: 240px;
+      padding: 30px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .topbar h1 {
+      font-size: 28px;
+    }
+
+    .user-info {
+      background: white;
+      padding: 10px 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.05);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.05);
+    }
+
+    .card h3 {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 10px;
+    }
+
+    .card .number {
+      font-size: 30px;
+      font-weight: bold;
+      color: #1e3a8a;
+    }
+
+    .section {
+      display: none;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.05);
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 13px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      background: #f8fafc;
+      color: #475569;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status.active {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status.pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status.closed {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,.6);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      width: 100%;
+      max-width: 550px;
+      padding: 30px;
+      border-radius: 12px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .close {
+      background: none;
+      font-size: 22px;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 20px;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      color: white;
+    }
+
+    .alert {
+      display: none;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 13px;
+    }
+
+    @media (max-width: 1000px) {
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+      }
+
+      .main {
+        margin-left: 0;
+        padding: 20px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+      }
+
+      table {
+        min-width: 700px;
+      }
+
+      .section {
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOGIN -->
+  <div class="login-page" id="loginPage">
+    <div class="login-card">
+
+      <div class="brand">
+        <h1>TeachFlow</h1>
+        <p>Work Teaching System</p>
+      </div>
+
+      <div class="alert" id="loginError">
+        Invalid email or password.
+      </div>
+
+      <form id="loginForm">
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="Enter your email"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="Enter your password"
+            required
+          >
+        </div>
+
+        <button class="btn-primary" type="submit">
+          Sign In
+        </button>
+
+      </form>
+
+      <div class="demo-login">
+        <strong>Demo Accounts</strong><br><br>
+        Admin: admin@teachflow.demo<br>
+        Teacher: teacher@teachflow.demo<br>
+        Coordinator: coordinator@teachflow.demo<br><br>
+        Password: <strong>demo123</strong>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- DASHBOARD -->
+  <div class="dashboard" id="dashboard">
+
+    <aside class="sidebar">
+
+      <h2>TeachFlow</h2>
+
+      <div class="nav-item active" onclick="showSection('dashboardSection', this)">
+        Dashboard
+      </div>
+
+      <div class="nav-item" onclick="showSection('assignmentsSection', this)">
+        Assignments
+      </div>
+
+      <div class="nav-item" onclick="showSection('scheduleSection', this)">
+        Schedule
+      </div>
+
+      <div class="nav-item" onclick="showSection('studentsSection', this)">
+        Students
+      </div>
+
+      <div class="nav-item" onclick="showSection('attendanceSection', this)">
+        Attendance
+      </div>
+
+      <div class="nav-item" onclick="showSection('defectsSection', this)">
+        QA Defects
+      </div>
+
+      <div class="nav-item" onclick="logout()">
+        Logout
+      </div>
+
+    </aside>
+
+
+    <main class="main">
+
+      <div class="topbar">
+
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p style="color:#64748b;margin-top:5px;">
+            Work Teaching System Management
+          </p>
+        </div>
+
+        <div class="user-info">
+          Logged in as:
+          <strong id="currentUser">Admin</strong>
+        </div>
+
+      </div>
+
+
+      <!-- DASHBOARD -->
+      <section class="section active" id="dashboardSection">
+
+        <div class="cards">
+
+          <div class="card">
+            <h3>Total Assignments</h3>
+            <div class="number" id="assignmentCount">12</div>
+          </div>
+
+          <div class="card">
+            <h3>Active Teachers</h3>
+            <div class="number">8</div>
+          </div>
+
+          <div class="card">
+            <h3>Students</h3>
+            <div class="number" id="studentCount">124</div>
+          </div>
+
+          <div class="card">
+            <h3>Open Defects</h3>
+            <div class="number" id="defectCount">3</div>
+          </div>
+
+        </div>
+
+        <div class="card">
+
+          <h2 style="margin-bottom:15px;">
+            QA Project Overview
+          </h2>
+
+          <p style="line-height:1.7;color:#475569;">
+            TeachFlow is a fictional Work Teaching System created as a
+            professional QA and Software Testing portfolio project.
+            The application demonstrates manual testing, functional testing,
+            integration testing, regression testing, UAT, defect management,
+            data validation and role-based access testing.
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <!-- ASSIGNMENTS -->
+      <section class="section" id="assignmentsSection">
+
+        <div class="section-header">
+
+          <h2>Teaching Assignments</h2>
+
+          <button
+            class="btn-primary"
+            style="width:auto;"
+            onclick="openModal('assignmentModal')">
+            + New Assignment
+          </button>
+
+        </div>
+
+        <input
+          type="text"
+          id="assignmentSearch"
+          placeholder="Search assignments..."
+          onkeyup="filterAssignments()"
+          style="margin-bottom:20px;"
+        >
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Assignment</th>
+              <th>Teacher</th>
+              <th>Subject</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody id="assignmentTable">
+
+            <tr>
+              <td>Mathematics Grade 7</td>
+              <td>Sarah Khan</td>
+              <td>Mathematics</td>
+              <td>02 Dec 2026</td>
+              <td>
+                <span class="status active">Active</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td>Science Grade 8</td>
+              <td>Rahul Sharma</td>
+              <td>Science</td>
+              <td>03 Dec 2026</td>
+              <td>
+                <span class="status pending">Pending</span>
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </section>
+
+
+      <!-- SCHEDULE -->
+      <section class="section" id="scheduleSection">
+
+        <div class="section-header">
+
+          <h2>Teaching Schedule</h2>
+
+          <button
+            class="btn-primary"
+            style="width:auto;"
+            onclick="openModal('scheduleModal')">
+            + Create Schedule
+          </button>
+
+        </div>
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Teacher</th>
+              <th>Subject</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody id="scheduleTable">
+
+            <tr>
+              <td>02 Dec 2026</td>
+              <td>10:00 AM</td>
+              <td>Sarah Khan</td>
+              <td>Mathematics</td>
+              <td>
+                <span class="status active">Scheduled</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td>02 Dec 2026</td>
+              <td>12:00 PM</td>
+              <td>Rahul Sharma</td>
+              <td>Science</td>
+              <td>
+                <span class="status active">Scheduled</span>
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </section>
+
+
+      <!-- STUDENTS -->
+      <section class="section" id="studentsSection">
+
+        <div class="section-header">
+          <h2>Student Progress</h2>
+        </div>
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Grade</th>
+              <th>Subject</th>
+              <th>Progress</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>Aarav Sharma</td>
+              <td>7</td>
+              <td>Mathematics</td>
+              <td>85%</td>
+              <td>
+                <span class="status active">Good</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td>Ananya Singh</td>
+              <td>8</td>
+              <td>Science</td>
+              <td>72%</td>
+              <td>
+                <span class="status active">Good</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td>Arjun Kumar</td>
+              <td>7</td>
+              <td>Mathematics</td>
+              <td>48%</td>
+              <td>
+                <span class="status pending">Needs Support</span>
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </section>
+
+
+      <!-- ATTENDANCE -->
+      <section class="section" id="attendanceSection">
+
+        <div class="section-header">
+          <h2>Attendance</h2>
+
+          <button
+            class="btn-primary"
+            style="width:auto;"
+            onclick="markAttendance()">
+            Mark Attendance
+          </button>
+        </div>
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody id="attendanceTable">
+
+            <tr>
+              <td>Aarav Sharma</td>
+              <td>02 Dec 2026</td>
+              <td>
+                <span class="status active">Present</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td>Ananya Singh</td>
+              <td>02 Dec 2026</td>
+              <td>
+                <span class="status pending">Absent</span>
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </section>
+
+
+      <!-- DEFECTS -->
+      <section class="section" id="defectsSection">
+
+        <div class="section-header">
+
+          <h2>QA Defect Management</h2>
+
+          <button
+            class="btn-primary"
+            style="width:auto;"
+            onclick="openModal('defectModal')">
+            + Log Defect
+          </button>
+
+        </div>
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Summary</th>
+              <th>Priority</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody id="defectTable">
+
+            <tr>
+              <td>BUG-001</td>
+              <td>Overlapping schedules accepted</td>
+              <td>High</td>
+              <td>
+                <span class="status pending">Open</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td>BUG-002</td>
+              <td>Report date filter inaccurate</td>
+              <td>High</td>
+              <td>
+                <span class="status pending">Open</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td>BUG-003</td>
+              <td>Blank assignment validation</td>
+              <td>Low</td>
+              <td>
+                <span class="status closed">Closed</span>
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </section>
+
+    </main>
+
+  </div>
+
+
+  <!-- ASSIGNMENT MODAL -->
+  <div class="modal" id="assignmentModal">
+
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h2>New Assignment</h2>
+        <button class="close" onclick="closeModal('assignmentModal')">
+          ×
+        </button>
+      </div>
+
+      <form id="assignmentForm">
+
+        <div class="form-group">
+          <label>Assignment Title</label>
+          <input id="assignmentTitle" required>
+        </div>
+
+        <div class="form-group">
+          <label>Teacher</label>
+          <select id="teacher" required>
+            <option value="">Select Teacher</option>
+            <option>Sarah Khan</option>
+            <option>Rahul Sharma</option>
+            <option>Priya Singh</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Subject</label>
+          <input id="subject" required>
+        </div>
+
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="assignmentDate" required>
+        </div>
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="btn-secondary"
+            onclick="closeModal('assignmentModal')">
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="btn-primary"
+            style="width:auto;">
+            Create
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+  <!-- SCHEDULE MODAL -->
+  <div class="modal" id="scheduleModal">
+
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h2>Create Schedule</h2>
+        <button class="close" onclick="closeModal('scheduleModal')">
+          ×
+        </button>
+      </div>
+
+      <form id="scheduleForm">
+
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="scheduleDate" required>
+        </div>
+
+        <div class="form-group">
+          <label>Time</label>
+          <input type="time" id="scheduleTime" required>
+        </div>
+
+        <div class="form-group">
+          <label>Teacher</label>
+          <select id="scheduleTeacher" required>
+            <option value="">Select Teacher</option>
+            <option>Sarah Khan</option>
+            <option>Rahul Sharma</option>
+            <option>Priya Singh</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Subject</label>
+          <input id="scheduleSubject" required>
+        </div>
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="btn-secondary"
+            onclick="closeModal('scheduleModal')">
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="btn-primary"
+            style="width:auto;">
+            Schedule
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+  <!-- DEFECT MODAL -->
+  <div class="modal" id="defectModal">
+
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h2>Log QA Defect</h2>
+
+        <button class="close" onclick="closeModal('defectModal')">
+          ×
+        </button>
+      </div>
+
+      <form id="defectForm">
+
+        <div class="form-group">
+          <label>Defect Summary</label>
+          <input id="defectSummary" required>
+        </div>
+
+        <div class="form-group">
+          <label>Priority</label>
+
+          <select id="defectPriority" required>
+            <option value="">Select Priority</option>
+            <option>Critical</option>
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+          </select>
+
+        </div>
+
+        <div class="form-group">
+
+          <label>Description</label>
+
+          <textarea
+            id="defectDescription"
+            rows="4"
+            required>
+          </textarea>
+
+        </div>
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="btn-secondary"
+            onclick="closeModal('defectModal')">
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="btn-primary"
+            style="width:auto;">
+            Log Defect
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+  <script>
+
+    const users = {
+      "admin@teachflow.demo": {
+        password: "demo123",
+        role: "Admin"
+      },
+
+      "teacher@teachflow.demo": {
+        password: "demo123",
+        role: "Teacher"
+      },
+
+      "coordinator@teachflow.demo": {
+        password: "demo123",
+        role: "Coordinator"
+      }
+    };
+
+
+    document
+      .getElementById("loginForm")
+      .addEventListener("submit", function(e) {
+
+        e.preventDefault();
+
+        const email =
+          document.getElementById("email").value.trim();
+
+        const password =
+          document.getElementById("password").value;
+
+        const error =
+          document.getElementById("loginError");
+
+        if (
+          users[email] &&
+          users[email].password === password
+        ) {
+
+          localStorage.setItem(
+            "teachflowUser",
+            JSON.stringify({
+              email: email,
+              role: users[email].role
+            })
+          );
+
+          showDashboard();
+
+        } else {
+
+          error.style.display = "block";
+
+        }
+
+      });
+
+
+    function showDashboard() {
+
+      const user =
+        JSON.parse(
+          localStorage.getItem("teachflowUser")
+        );
+
+      if (!user) return;
+
+      document
+        .getElementById("loginPage")
+        .style.display = "none";
+
+      document
+        .getElementById("dashboard")
+        .style.display = "block";
+
+      document
+        .getElementById("currentUser")
+        .textContent =
+        user.role + " (" + user.email + ")";
+
+    }
+
+
+    function logout() {
+
+      localStorage.removeItem("teachflowUser");
+
+      document
+        .getElementById("dashboard")
+        .style.display = "none";
+
+      document
+        .getElementById("loginPage")
+        .style.display = "flex";
+
+      document
+        .getElementById("loginForm")
+        .reset();
+
+    }
+
+
+    function showSection(sectionId, element) {
+
+      document
+        .querySelectorAll(".section")
+        .forEach(section => {
+          section.classList.remove("active");
+        });
+
+      document
+        .getElementById(sectionId)
+        .classList.add("active");
+
+      document
+        .querySelectorAll(".nav-item")
+        .forEach(item => {
+          item.classList.remove("active");
+        });
+
+      element.classList.add("active");
+
+      const titles = {
+        dashboardSection: "Dashboard",
+        assignmentsSection: "Assignments",
+        scheduleSection: "Schedule",
+        studentsSection: "Students",
+        attendanceSection: "Attendance",
+        defectsSection: "QA Defects"
+      };
+
+      document
+        .getElementById("pageTitle")
+        .textContent = titles[sectionId];
+
+    }
+
+
+    function openModal(id) {
+
+      document
+        .getElementById(id)
+        .classList.add("show");
+
+    }
+
+
+    function closeModal(id) {
+
+      document
+        .getElementById(id)
+        .classList.remove("show");
+
+    }
+
+
+    document
+      .getElementById("assignmentForm")
+      .addEventListener("submit", function(e) {
+
+        e.preventDefault();
+
+        const title =
+          document.getElementById("assignmentTitle").value;
+
+        const teacher =
+          document.getElementById("teacher").value;
+
+        const subject =
+          document.getElementById("subject").value;
+
+        const date =
+          document.getElementById("assignmentDate").value;
+
+        const row =
+          document.createElement("tr");
+
+        row.innerHTML = `
+          <td>${title}</td>
+          <td>${teacher}</td>
+          <td>${subject}</td>
+          <td>${date}</td>
+          <td>
+            <span class="status active">
+              Active
+            </span>
+          </td>
+        `;
+
+        document
+          .getElementById("assignmentTable")
+          .appendChild(row);
+
+        closeModal("assignmentModal");
+
+        this.reset();
+
+        updateAssignmentCount();
+
+      });
+
+
+    function updateAssignmentCount() {
+
+      const count =
+        document
+          .getElementById("assignmentTable")
+          .querySelectorAll("tr")
+          .length;
+
+      document
+        .getElementById("assignmentCount")
+        .textContent = count;
+
+    }
+
+
+    function filterAssignments() {
+
+      const search =
+        document
+          .getElementById("assignmentSearch")
+          .value
+          .toLowerCase();
+
+      document
+        .querySelectorAll("#assignmentTable tr")
+        .forEach(row => {
+
+          row.style.display =
+            row.textContent
+              .toLowerCase()
+              .includes(search)
+              ? ""
+              : "none";
+
+        });
+
+    }
+
+
+    document
+      .getElementById("scheduleForm")
+      .addEventListener("submit", function(e) {
+
+        e.preventDefault();
+
+        const date =
+          document.getElementById("scheduleDate").value;
+
+        const time =
+          document.getElementById("scheduleTime").value;
+
+        const teacher =
+          document.getElementById("scheduleTeacher").value;
+
+        const subject =
+          document.getElementById("scheduleSubject").value;
+
+        const rows =
+          document.querySelectorAll(
+            "#scheduleTable tr"
+          );
+
+        for (const row of rows) {
+
+          const cells = row.children;
+
+          if (
+            cells[0].textContent.includes(date) &&
+            cells[1].textContent.includes(time) &&
+            cells[2].textContent === teacher
+          ) {
+
+            alert(
+              "Schedule conflict detected. " +
+              "The teacher already has a schedule at this time."
+            );
+
+            return;
+
+          }
+
+        }
+
+        const row =
+          document.createElement("tr");
+
+        row.innerHTML = `
+          <td>${date}</td>
+          <td>${time}</td>
+          <td>${teacher}</td>
+          <td>${subject}</td>
+          <td>
+            <span class="status active">
+              Scheduled
+            </span>
+          </td>
+        `;
+
+        document
+          .getElementById("scheduleTable")
+          .appendChild(row);
+
+        closeModal("scheduleModal");
+
+        this.reset();
+
+      });
+
+
+    function markAttendance() {
+
+      const student =
+        prompt("Enter student name:");
+
+      if (!student) return;
+
+      const status =
+        confirm(
+          "Click OK for Present. " +
+          "Click Cancel for Absent."
+        )
+        ? "Present"
+        : "Absent";
+
+      const row =
+        document.createElement("tr");
+
+      row.innerHTML = `
+        <td>${student}</td>
+        <td>${new Date().toLocaleDateString()}</td>
+        <td>
+          <span class="status ${
+            status === "Present"
+              ? "active"
+              : "pending"
+          }">
+            ${status}
+          </span>
+        </td>
+      `;
+
+      document
+        .getElementById("attendanceTable")
+        .appendChild(row);
+
+    }
+
+
+    document
+      .getElementById("defectForm")
+      .addEventListener("submit", function(e) {
+
+        e.preventDefault();
+
+        const summary =
+          document.getElementById("defectSummary").value;
+
+        const priority =
+          document.getElementById("defectPriority").value;
+
+        const currentRows =
+          document.querySelectorAll(
+            "#defectTable tr"
+          ).length;
+
+        const id =
+          "BUG-" +
+          String(currentRows + 1)
+            .padStart(3, "0");
+
+        const row =
+          document.createElement("tr");
+
+        row.innerHTML = `
+          <td>${id}</td>
+          <td>${summary}</td>
+          <td>${priority}</td>
+          <td>
+            <span class="status pending">
+              Open
+            </span>
+          </td>
+        `;
+
+        document
+          .getElementById("defectTable")
+          .appendChild(row);
+
+        closeModal("defectModal");
+
+        this.reset();
+
+        const defectCount =
+          document
+            .getElementById("defectTable")
+            .querySelectorAll("tr")
+            .length;
+
+        document
+          .getElementById("defectCount")
+          .textContent = defectCount;
+
+      });
+
+
+    window.onload = function() {
+
+      if (
+        localStorage.getItem("teachflowUser")
+      ) {
+
+        showDashboard();
+
+      }
+
+    };
+
+  </script>
+
+</body>
+</html>
